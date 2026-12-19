@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#172522">
+    <meta name="description" content="A little birthday surprise made with care for Hooriya.">
+    <title>Happy Birthday, Hooriya ♡</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Nastaliq+Urdu:wght@400;500&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --night: #14231f;
+            --night-soft: #1b2d26;
+            --cream: #fbf7ee;
+            --paper: #eee8dc;
+            --ink: #1d2925;
+            --muted: #aeb9ae;
+            --muted-dark: #6e786f;
+            --sage: #b8c8ad;
+            --sage-dark: #526f5d;
+            --copper: #d09a76;
+            --line: rgba(245, 240, 230, .16);
+
+            --serif: "Playfair Display", Georgia, serif;
+            --sans: "DM Sans", Arial, sans-serif;
+            --urdu: "Noto Nastaliq Urdu", serif;
+            --arabic: "Amiri", serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            background: var(--night);
+            color: var(--cream);
+            font-family: var(--sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--sage);
+            color: var(--night);
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+            opacity: .025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+        }
+
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 28px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .brand {
+            font: 22px var(--serif);
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: var(--copper);
+        }
+
+        .nav-note,
+        .eyebrow,
+        .section-label,
+        .letter-top,
+        footer {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-note {
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 100svh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 120px 22px 95px;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 45%, rgba(168, 183, 161, .14), transparent 52%),
+                var(--night);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(168, 183, 161, .19);
+            border-radius: 50%;
+            width: min(72vw, 560px);
+            aspect-ratio: 1;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            width: min(90vw, 720px);
+            border-style: dashed;
+            opacity: .45;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            color: var(--sage);
+            font-size: 10px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font: 400 clamp(55px, 11vw, 125px)/1.05 var(--serif);
+            letter-spacing: -2px;
+        }
+
+        .hero h1 em,
+        .section-title em {
+            color: var(--sage);
+            font-weight: 400;
+        }
+
+        .hero-sub {
+            color: var(--muted);
+            margin-top: 25px;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .hero-sub span {
+            color: var(--copper);
+            padding: 0 8px;
+        }
+
+        .hero-urdu {
+            margin-top: 28px;
+        }
+
+        .scroll-note {
+            position: absolute;
+            bottom: 30px;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .scroll-note::after {
+            content: "";
+            display: block;
+            width: 1px;
+            height: 34px;
+            margin: 12px auto 0;
+            background: linear-gradient(var(--sage), transparent);
+        }
+
+        /* Common sections */
+
+        section {
+            padding: 110px 8%;
+            position: relative;
+        }
+
+        .section-label {
+            color: var(--sage-dark);
+            font-size: 9px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font: 400 clamp(38px, 5.7vw, 68px)/1.15 var(--serif);
+        }
+
+        /* Arabic and Urdu typography */
+
+        .urdu-text {
+            direction: rtl;
+            text-align: center;
+            font-family: var(--urdu);
+            font-size: clamp(19px, 3.5vw, 25px);
+            line-height: 2.3;
+            color: var(--sage);
+            margin: 24px auto;
+            max-width: 760px;
+        }
+
+        .arabic-text {
+            direction: rtl;
+            text-align: center;
+            font-family: var(--arabic);
+            font-size: clamp(25px, 4vw, 34px);
+            line-height: 1.9;
+            color: var(--copper);
+            margin: 24px auto;
+        }
+
+        /* Intro */
+
+        .intro {
+            background: var(--cream);
+            color: var(--ink);
+            text-align: center;
+            padding-block: 125px;
+        }
+
+        .intro-copy {
+            max-width: 690px;
+            margin: 28px auto 0;
+            color: #68736a;
+            font-size: 14px;
+            line-height: 2.05;
+        }
+
+        .intro .urdu-text {
+            color: var(--sage-dark);
+            margin-top: 34px;
+        }
+
+        /* Birthday letter */
+
+        .letter-section {
+            background: var(--night-soft);
+        }
+
+        .letter-wrap {
+            max-width: 850px;
+            margin: auto;
+            padding: clamp(30px, 7vw, 72px);
+            border: 1px solid var(--line);
+            background: linear-gradient(135deg, rgba(255, 255, 255, .035), transparent);
+            position: relative;
+        }
+
+        .letter-wrap::before {
+            content: "✦";
+            position: absolute;
+            right: 30px;
+            top: -17px;
+            padding: 0 12px;
+            background: var(--night-soft);
+            color: var(--copper);
+            font-size: 23px;
+        }
+
+        .letter-top {
+            color: var(--sage);
+            font-size: 9px;
+            margin-bottom: 30px;
+        }
+
+        .letter-wrap h2 {
+            font: 400 clamp(32px, 5vw, 48px)/1.2 var(--serif);
+            margin-bottom: 28px;
+        }
+
+        .letter-wrap p {
+            color: #c4cec3;
+            font-size: 14px;
+            line-height: 2.05;
+            margin-bottom: 19px;
+        }
+
+        .letter-wrap .urdu-text {
+            border-top: 1px solid var(--line);
+            padding-top: 25px;
+            margin-top: 32px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            color: var(--sage);
+            font: italic 24px var(--serif);
+        }
+
+        /* Favourite things */
+
+        .favourites {
+            background: var(--cream);
+            color: var(--ink);
+        }
+
+        .favourites .section-title {
+            margin-bottom: 48px;
+        }
+
+        .fav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .fav-card {
+            min-height: 205px;
+            padding: 25px;
+            background: var(--paper);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(29, 41, 37, .045);
+            transition: transform .25s ease, background .25s ease;
+        }
+
+        .fav-card:hover {
+            transform: translateY(-5px);
+            background: #e2e8dc;
+        }
+
+        .fav-card.dark {
+            background: var(--night);
+            color: var(--cream);
+        }
+
+        .fav-card.dark:hover {
+            background: #263a32;
+        }
+
+        .emoji {
+            font-size: 27px;
+        }
+
+        .fav-card h3 {
+            font: 400 24px var(--serif);
+            margin-bottom: 6px;
+        }
+
+        .fav-card p {
+            color: var(--muted-dark);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .fav-card.dark p {
+            color: #aeb9ae;
+        }
+
+        .number {
+            align-self: flex-end;
+            color: #9a9b8e;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        /* Crochet section */
+
+        .inspiration {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .craft-art {
+            min-height: 420px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle, rgba(168, 183, 161, .18), transparent 55%),
+                #20312b;
+            border: 1px solid var(--line);
+        }
+
+        .craft-art::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 1px solid rgba(195, 139, 104, .45);
+            box-shadow:
+                0 0 0 18px rgba(195, 139, 104, .035),
+                0 0 0 38px rgba(168, 183, 161, .04);
+        }
+
+        .yarn-mark {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(75px, 10vw, 110px);
+            color: var(--sage);
+        }
+
+        .inspiration-copy p {
+            color: #b5c0b5;
+            font-size: 14px;
+            line-height: 2.05;
+            margin-top: 23px;
+            max-width: 490px;
+        }
+
+        .inspiration-copy .urdu-text {
+            text-align: right;
+            font-size: clamp(17px, 3vw, 22px);
+        }
+
+        /* Wishes */
+
+        .interests {
+            background: var(--cream);
+            color: var(--ink);
+            text-align: center;
+        }
+
+        .interests-copy {
+            max-width: 670px;
+            margin: 25px auto 0;
+            color: #68736a;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .interest-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 48px;
+        }
+
+        .interest-tile {
+            min-height: 180px;
+            display: grid;
+            place-content: center;
+            gap: 12px;
+            background: var(--paper);
+        }
+
+        .interest-tile span {
+            font-size: 31px;
+        }
+
+        .interest-tile h3 {
+            font: 400 22px var(--serif);
+        }
+
+        .interest-tile p {
+            color: var(--muted-dark);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Closing */
+
+        .closing {
+            text-align: center;
+            padding-block: 130px;
+            background: radial-gradient(ellipse at center, rgba(168, 183, 161, .12), transparent 58%);
+        }
+
+        .closing .section-title {
+            max-width: 790px;
+            margin: auto;
+        }
+
+        .closing-copy {
+            max-width: 590px;
+            margin: 27px auto 0;
+            color: #b5c0b5;
+            font-size: 14px;
+            line-height: 2.05;
+        }
+
+        .closing .urdu-text {
+            margin-top: 35px;
+        }
+
+        .closing-mark {
+            display: block;
+            color: var(--copper);
+            font-size: 28px;
+            margin-top: 35px;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            color: #9aa69a;
+            font-size: 8px;
+            line-height: 1.8;
+        }
+
+        footer span:last-child {
+            color: var(--sage);
+        }
+
+        /* Scroll reveal */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tablet */
+
+        @media (max-width: 800px) {
+            section {
+                padding: 88px 7%;
+            }
+
+            .fav-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .inspiration {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+
+            .craft-art {
+                min-height: 300px;
+            }
+        }
+
+        /* Android and mobile */
+
+        @media (max-width: 520px) {
+            nav {
+                padding: max(18px, env(safe-area-inset-top)) 6% 18px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .nav-note {
+                max-width: 54%;
+                text-align: right;
+                font-size: 7px;
+                line-height: 1.6;
+                letter-spacing: 1.5px;
+            }
+
+            .hero {
+                padding: 110px 18px 90px;
+            }
+
+            .hero h1 {
+                font-size: clamp(46px, 12.5vw, 66px);
+                line-height: 1.08;
+                letter-spacing: -1.5px;
+            }
+
+            .eyebrow {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .hero-sub {
+                max-width: 290px;
+                margin: 22px auto 0;
+                font-size: 8px;
+                line-height: 1.9;
+                letter-spacing: 1.8px;
+            }
+
+            .hero::before {
+                width: 85vw;
+            }
+
+            .hero::after {
+                width: 98vw;
+            }
+
+            section {
+                padding: 76px 6%;
+            }
+
+            .intro {
+                padding-block: 88px;
+            }
+
+            .section-title {
+                font-size: clamp(34px, 9vw, 46px);
+                line-height: 1.2;
+            }
+
+            .intro-copy,
+            .letter-wrap p,
+            .inspiration-copy p,
+            .interests-copy,
+            .closing-copy {
+                font-size: 13px;
+                line-height: 1.9;
+            }
+
+            .urdu-text {
+                font-size: 19px;
+                line-height: 2.4;
+                padding-inline: 5px;
+            }
+
+            .arabic-text {
+                font-size: 25px;
+                line-height: 2;
+            }
+
+            .letter-wrap {
+                padding: 28px 21px;
+            }
+
+            .letter-wrap::before {
+                right: 20px;
+            }
+
+            .letter-wrap h2 {
+                font-size: 34px;
+            }
+
+            .fav-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .fav-card {
+                min-width: 0;
+                min-height: 174px;
+                padding: 16px 14px;
+            }
+
+            .fav-card h3 {
+                font-size: 19px;
+            }
+
+            .fav-card p {
+                font-size: 10px;
+                line-height: 1.65;
+            }
+
+            .number {
+                font-size: 8px;
+            }
+
+            .craft-art {
+                min-height: 250px;
+            }
+
+            .craft-art::before {
+                width: 175px;
+                height: 175px;
+            }
+
+            .interest-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .interest-tile {
+                min-height: 132px;
+                padding: 14px 8px;
+            }
+
+            .interest-tile h3 {
+                font-size: 19px;
+            }
+
+            .closing {
+                padding-block: 90px;
+            }
+
+            footer {
+                padding: 24px 6% max(24px, env(safe-area-inset-bottom));
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .fav-grid,
+            .interest-row {
+                grid-template-columns: 1fr;
+            }
+
+            .fav-card {
+                min-height: 150px;
+            }
+
+            .hero h1 {
+                font-size: 46px;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .fav-card:hover {
+                transform: none;
+            }
+
+            a,
+            button {
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <nav aria-label="Main navigation">
+        <div class="brand">H <span>✦</span></div>
+        <div class="nav-note">A birthday note, made with care</div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">A little celebration of you</div>
+
+            <h1>
+                Happy Birthday,<br>
+                <em>Hooriya.</em>
+            </h1>
+
+            <div class="hero-sub">
+                WISHING YOU A BEAUTIFUL YEAR
+                <span>✦</span>
+                WITH WARMTH
+            </div>
+
+            <div class="urdu-text hero-urdu" lang="ur">
+                حوریہ، سالگرہ بہت بہت مبارک ہو ♡
+            </div>
+
+            <div class="arabic-text" lang="ar">
+                كُلُّ عَامٍ وَأَنْتِ بِخَيْرٍ
+            </div>
+        </div>
+
+        <div class="scroll-note">A little further</div>
+    </header>
+
+    <!-- INTRO -->
+    <section class="intro">
+        <div class="reveal">
+            <div class="section-label">Today is about you</div>
+
+            <h2 class="section-title">
+                A good heart deserves<br>
+                good things. <em>Always.</em>
+            </h2>
+
+            <p class="intro-copy">
+                Hooriya, this little page is simply a reminder to pause and celebrate you.
+                Your creativity, the things you care about, and the goals you're working
+                towards all deserve to be appreciated. I hope today brings you genuine
+                smiles, calm moments, and the feeling of being valued.
+            </p>
+
+            <div class="urdu-text" lang="ur">
+                تم ہمیشہ خوش رہو، یہی دعا ہے۔
+            </div>
+        </div>
+    </section>
+
+    <!-- BIRTHDAY LETTER -->
+    <section class="letter-section">
+        <div class="letter-wrap reveal">
+            <div class="letter-top">A note for your day</div>
+
+            <h2>Dear Hooriya,</h2>
+
+            <p>
+                Happy birthday. I hope the year ahead brings you peace of mind, good
+                health, meaningful experiences, and plenty of reasons to smile.
+                May the things you've been quietly working towards begin to fall into place.
+            </p>
+
+            <p>
+                I know your NEET journey takes consistency, patience, and a lot of
+                discipline. Keep showing up for your goals, one day at a time.
+                Don't let one difficult day make you doubt the effort you've already
+                put in. Your future is bigger than one exam, and I hope you give
+                yourself credit for how far you've come.
+            </p>
+
+            <p>
+                Keep making room for the things that make you happy, too. The little
+                creative projects, the interests that make you lose track of time,
+                and the moments when you can simply enjoy being yourself. You deserve
+                a life that has ambition in it, but also plenty of joy.
+            </p>
+
+            <p>
+                I hope this birthday marks the beginning of a year that feels lighter,
+                kinder, and full of good surprises. Keep your standards high, your
+                heart steady, and your sense of wonder alive.
+            </p>
+
+            <div class="urdu-text" lang="ur">
+                اللہ تمہارے آنے والے سال کو خوشیوں، کامیابیوں اور سکون سے بھر دے۔
+                <br>
+                تمہارے ہر اچھے خواب کو حقیقت بننے کا موقع ملے۔
+            </div>
+
+            <div class="arabic-text" lang="ar">
+                اللَّهُمَّ اجْعَلْ عَامَهَا هَذَا عَامًا جَمِيلًا
+            </div>
+
+            <div class="signature">Wishing you the best, ♡</div>
+        </div>
+    </section>
+
+    <!-- HER INTERESTS -->
+    <section class="favourites">
+        <div class="reveal">
+            <div class="section-label">A few things that make you, you</div>
+
+            <h2 class="section-title">
+                Little interests.<br>
+                Big <em>personality.</em>
+            </h2>
+        </div>
+
+        <div class="fav-grid">
+            <article class="fav-card reveal">
+                <span class="number">01</span>
+                <span class="emoji" aria-hidden="true">🧶</span>
+                <div>
+                    <h3>Crochet</h3>
+                    <p>Turning simple threads into thoughtful little creations.</p>
+                </div>
+            </article>
+
+            <article class="fav-card dark reveal">
+                <span class="number">02</span>
+                <span class="emoji" aria-hidden="true">🏎️</span>
+                <div>
+                    <h3>Cars</h3>
+                    <p>A love for good machines and the feeling of the open road.</p>
+                </div>
+            </article>
+
+            <article class="fav-card reveal">
+                <span class="number">03</span>
+                <span class="emoji" aria-hidden="true">🐎</span>
+                <div>
+                    <h3>Horses</h3>
+                    <p>Grace, strength, and a kind of quiet freedom.</p>
+                </div>
+            </article>
+
+            <article class="fav-card dark reveal">
+                <span class="number">04</span>
+                <span class="emoji" aria-hidden="true">📚</span>
+                <div>
+                    <h3>NEET goals</h3>
+                    <p>Steady effort today, bigger possibilities tomorrow.</p>
+                </div>
+            </article>
+
+            <article class="fav-card reveal">
+                <span class="number">05</span>
+                <span class="emoji" aria-hidden="true">☕</span>
+                <div>
+                    <h3>Coffee moments</h3>
+                    <p>A small pause in the middle of a busy day.</p>
+                </div>
+            </article>
+
+            <article class="fav-card dark reveal">
+                <span class="number">06</span>
+                <span class="emoji" aria-hidden="true">✨</span>
+                <div>
+                    <h3>Her own world</h3>
+                    <p>Interests, ideas, and details that make life personal.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CROCHET -->
+    <section class="inspiration">
+        <div class="craft-art reveal" aria-label="A yarn-inspired decorative motif">
+            <div class="yarn-mark" aria-hidden="true">✿</div>
+        </div>
+
+        <div class="inspiration-copy reveal">
+            <div class="section-label">Something worth admiring</div>
+
+            <h2 class="section-title">
+                Made with patience.<br>
+                <em>Made For you.</em>
+            </h2>
+
+            <p>
+                I hope you keep turning little strands of yarn into beautiful
+                creations and filling the world with your creativity. There's
+                something special about the way crochet turns patience,
+                imagination, and countless little stitches into something meaningful.
+                Never lose that creative spark of yours.
+            </p>
+
+            <p>
+                Keep making things. Keep learning new patterns. And remember to
+                enjoy the process, not just the finished piece.
+            </p>
+
+            <div class="urdu-text" lang="ur">
+                تمہاری تخلیقی صلاحیت تمہاری پہچان ہے۔
+            </div>
+        </div>
+    </section>
+
+    <!-- WISHES -->
+    <section class="interests">
+        <div class="reveal">
+            <div class="section-label">Here's to the year ahead</div>
+
+            <h2 class="section-title">
+                More reasons to smile.<br>
+                More moments to <em>remember.</em>
+            </h2>
+
+            <p class="interests-copy">
+                May there be peaceful mornings, good coffee, drives worth taking,
+                new things to learn, and time for the hobbies that make you happy.
+            </p>
+        </div>
+
+        <div class="interest-row reveal">
+            <div class="interest-tile">
+                <span aria-hidden="true">☕</span>
+                <h3>Slow moments</h3>
+                <p>Take a breath</p>
+            </div>
+
+            <div class="interest-tile">
+                <span aria-hidden="true">🚘</span>
+                <h3>Open roads</h3>
+                <p>Good drives ahead</p>
+            </div>
+
+            <div class="interest-tile">
+                <span aria-hidden="true">🧶</span>
+                <h3>New creations</h3>
+                <p>Keep making</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL WISH -->
+    <section class="closing">
+        <div class="reveal">
+            <div class="section-label">One last birthday wish</div>
+
+            <h2 class="section-title">
+                May this year bring you closer to everything
+                <em>you hope for.</em>
+            </h2>
+
+            <p class="closing-copy">
+                Stay curious, keep creating, and keep moving towards the future
+                you want. I hope you find success without losing your peace,
+                and happiness in the little moments along the way.
+                Have a genuinely beautiful birthday, Hooriya.
+            </p>
+
+            <div class="urdu-text" lang="ur">
+                تم جیسی ہو، ویسی ہی بہت خاص ہو۔
+                <br>
+                ہمیشہ مسکراتی رہو۔
+            </div>
+
+            <div class="arabic-text" lang="ar">
+                وَفَّقَكِ اللَّهُ وَأَسْعَدَ قَلْبَكِ
+            </div>
+
+            <span class="closing-mark" aria-hidden="true">✦</span>
+        </div>
+    </section>
+
+    <footer>
+        <span>Made with care, just for Hooriya</span>
+        <span>Wishing you a beautiful year ahead ♡</span>
+    </footer>
+
+    <!-- Scroll animation -->
+    <script>
+        (() => {
+            const items = document.querySelectorAll(".reveal");
+
+            const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (
+                reduceMotion ||
+                !("IntersectionObserver" in window)
+            ) {
+                items.forEach((item) => {
+                    item.classList.add("visible");
+                });
+                return;
+            }
+
+            const observer = new IntersectionObserver(
+                (entries, currentObserver) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            currentObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+
+            items.forEach((item) => observer.observe(item));
+        })();
+    </script>
+</body>
+
+</html>
